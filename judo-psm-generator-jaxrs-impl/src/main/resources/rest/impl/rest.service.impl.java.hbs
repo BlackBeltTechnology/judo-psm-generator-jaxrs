@@ -103,6 +103,13 @@ public class {{ implClassName self }} implements {{ namedElementApiRestFqName se
         if (result != null && result.containsKey(hu.blackbelt.judo.dispatcher.api.Dispatcher.HEADERS_KEY)) {
             ((java.util.Map<java.lang.String, java.lang.Object>) result.get(hu.blackbelt.judo.dispatcher.api.Dispatcher.HEADERS_KEY)).forEach((k, v) -> responseBuilder.header(k, v));
         }
+        {{# if operation.isStatelessAndHasNoInputParameter }}
+        // GET responses of different instances and users share one URL: must not be cached, unless the operation says so
+        if (result == null || !(result.get(hu.blackbelt.judo.dispatcher.api.Dispatcher.HEADERS_KEY) instanceof java.util.Map) ||
+            ((java.util.Map<java.lang.String, java.lang.Object>) result.get(hu.blackbelt.judo.dispatcher.api.Dispatcher.HEADERS_KEY)).keySet().stream().noneMatch(javax.ws.rs.core.HttpHeaders.CACHE_CONTROL::equalsIgnoreCase)) {
+            responseBuilder.header(javax.ws.rs.core.HttpHeaders.CACHE_CONTROL, "no-store");
+        }
+        {{/ if }}
         return responseBuilder.build();
     }
 {{/ each }}
