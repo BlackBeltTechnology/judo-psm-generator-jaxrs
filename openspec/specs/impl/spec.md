@@ -28,6 +28,17 @@ A concrete implementation class SHALL be generated for each REST service interfa
 - **THEN** `OrderRestServiceImpl` is generated implementing the interface
 - **THEN** the class is in the package defined by the `implPrefix` template parameter
 
+### Requirement: Responses of GET operations SHALL NOT be cached
+Stateless operations without input are GET endpoints, and calls for different instances share one URL. Their responses SHALL have the header `Cache-Control: no-store`, unless the operation sets its own `Cache-Control` through `Dispatcher.HEADERS_KEY`.
+
+#### Scenario: GET operation
+- **WHEN** a stateless operation without input returns a response
+- **THEN** the response has the header `Cache-Control: no-store`
+
+#### Scenario: Operation with its own cache header
+- **WHEN** the operation result contains a `Cache-Control` header
+- **THEN** the response has only that value
+
 ### Requirement: Implementation classes SHALL use Impl suffix naming convention
 `JavaImplHelper.implClassName()` SHALL append `Impl` to the base class name from the API layer.
 
