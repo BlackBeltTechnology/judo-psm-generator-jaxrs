@@ -103,14 +103,14 @@ files — EPL-2.0 headers are enforced by `license-maven-plugin`.
   expressions in `psm-jaxrs.yaml`
 - **Jackson 2.17.2** — JSON serialization (with `Jdk8Module` for `Optional`)
 - **Guava 30.0** — collections and caching
-- **Lombok 1.18.34** — provided scope
+- **Lombok 1.18.48** — provided scope
 - **judo-meta-psm** — the input model
 - **judo-generator-commons** — shared generator utilities and the
   `StaticMethodValueResolver` base class
 - **judo-sdk-common / judo-dao-api / judo-dispatcher-api** — runtime SDK
   dependencies referenced by generated code
 - Build/quality: `flatten-maven-plugin` for `${revision}`, JUnit Jupiter 5 via
-  `maven-surefire-plugin` 3.5.1, JaCoCo 0.8.12, `sonar-maven-plugin`,
+  `maven-surefire-plugin` 3.5.1, JaCoCo 0.8.16, `sonar-maven-plugin`,
   `maven-bundle-plugin` 5.1.2, `license-maven-plugin`
 
 **Required toolchain:** Java 21 JDK, Maven 3.9.4+.
