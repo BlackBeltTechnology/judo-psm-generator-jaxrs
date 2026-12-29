@@ -257,7 +257,7 @@ graph LR
         SpEL["Spring Expression<br/>(expression evaluation)"]
         Jackson["Jackson 2.17.2<br/>(JSON serialization)"]
         Guava["Guava 30.0<br/>(utilities)"]
-        Lombok["Lombok 1.18.34<br/>(code generation)"]
+        Lombok["Lombok 1.18.48<br/>(code generation)"]
     end
 
     subgraph "This Project"
