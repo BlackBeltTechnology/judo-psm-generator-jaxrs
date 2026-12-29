@@ -38,6 +38,17 @@
 
         <dependency>
             <groupId>hu.blackbelt.judo.generator</groupId>
+            <artifactId>judo-psm-generator-jaxrs-guice</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.google.inject</groupId>
+            <artifactId>guice</artifactId>
+            <version>6.0.0</version>
+        </dependency>
+
+        <dependency>
+            <groupId>hu.blackbelt.judo.generator</groupId>
             <artifactId>judo-generator-commons</artifactId>
             <version>${judo-generator-commons-version}</version>
         </dependency>
@@ -149,6 +160,7 @@
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-jaxrs-api:${project.version}</uri>
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-jaxrs-impl:${project.version}</uri>
                             <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-jaxrs-osgi:${project.version}</uri>
+                            <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-jaxrs-guice:${project.version}</uri>
                         </uris>
                         <type>psm-jaxrs</type>
                         <contextAccessor>hu.blackbelt.judo.psm.generator.jaxrs.api.StoredVariableHelper</contextAccessor>
@@ -160,6 +172,7 @@
                             <debugPrint>true</debugPrint>
                             <apiPrefix>hu.blackbelt.judo.psm.generator.jaxrs.test.api</apiPrefix>
                             <implPrefix>hu.blackbelt.judo.psm.generator.jaxrs.test.impl</implPrefix>
+                            <guicePrefix>hu.blackbelt.judo.psm.generator.jaxrs.test.guice</guicePrefix>
                             <osgiPrefix>hu.blackbelt.judo.psm.generator.jaxrs.test.osgi</osgiPrefix>
                             <generateOptionalTypes>true</generateOptionalTypes>
                             <generatePayloadValidator>true</generatePayloadValidator>

@@ -11,6 +11,7 @@ The generator produces four layers of Java code from a single PSM model:
 | **API** | `judo-psm-generator-jaxrs-api` | REST service interfaces, request/response DTOs, enumerations, query customizers, range objects, error/detail classes, application configuration |
 | **Implementation** | `judo-psm-generator-jaxrs-impl` | Concrete service implementations, application config implementations, REST utility classes |
 | **OSGi** | `judo-psm-generator-jaxrs-osgi` | OSGi component wrappers with `@Component` declarations for service registration |
+| **Guice** | `judo-psm-generator-jaxrs-guice` | A Guice module that provides the services and applications without OSGi (parameter `guicePrefix`) |
 | **Common** | `judo-psm-generator-jaxrs-common` | Shared template fragments (e.g., license headers) used by all layers |
 
 ## How It Works
@@ -38,11 +39,13 @@ graph TD
     API["judo-psm-generator-jaxrs-api<br/>(interfaces & DTOs)"]
     Impl["judo-psm-generator-jaxrs-impl<br/>(implementations)"]
     OSGi["judo-psm-generator-jaxrs-osgi<br/>(OSGi wrappers)"]
+    Guice["judo-psm-generator-jaxrs-guice<br/>(Guice module)"]
     Test["judo-psm-generator-jaxrs-test<br/>(serialization tests)"]
 
     API --> Common
     Impl --> API
     OSGi --> API
+    Guice --> Impl
     Test -.->|test| API
     Test -.->|test| Impl
     Test -.->|test| OSGi
