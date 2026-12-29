@@ -1,0 +1,35 @@
+{{> fragment.header.hbs }}
+
+package {{ guicePackageName }};
+
+/**
+ * REST applications and their services, without OSGi.
+ */
+public class {{ guiceRestProviderModuleName self }} extends com.google.inject.AbstractModule {
+
+    {{# each (allExposedTransferObjectWithOperation self) as | service |}}
+    @com.google.inject.Provides
+    @com.google.inject.Singleton
+    {{ namedElementApiRestFqName service }} {{ guiceProviderRestMethodName service }}(
+            hu.blackbelt.judo.dispatcher.api.Dispatcher dispatcher) {
+        {{ namedElementImplRestFqName service }} impl = new {{ namedElementImplRestFqName service }}();
+        impl.__bindDispatcher(dispatcher);
+        return impl;
+    }
+    {{/ each}}
+
+    {{# each (allAccessPointActor self) as | actor |}}
+    @com.google.inject.multibindings.ProvidesIntoSet
+    @com.google.inject.Singleton
+    javax.ws.rs.core.Application {{ guiceProviderApplicationMethodName actor }}(
+            hu.blackbelt.jaxrs.CxfContext context{{# each actor.getAllExposedTransferObjectTypesFromAccessPoint as | to |}},
+            {{ namedElementApiRestFqName to }} {{ variableName to }}{{/ each}}) {
+        {{ applicationImplFqName actor }} impl = new {{ applicationImplFqName actor }}();
+        impl.setContext(context);
+        {{# each actor.getAllExposedTransferObjectTypesFromAccessPoint as | to |}}
+        impl.set_{{ variableName to }}({{ variableName to }});
+        {{/ each}}
+        return impl;
+    }
+    {{/ each}}
+}
