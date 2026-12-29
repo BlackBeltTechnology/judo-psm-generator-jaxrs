@@ -1,0 +1,6 @@
+templates:
+  - name: guice-rest-provider.java
+    pathExpression: "'/' + #guicePath() + '/' + #guiceRestProviderModuleName(#model) + '.java'"
+    templateName: rest/guice/guice-rest-provider.java.hbs
+    factoryExpression: "#model"
+    actorTypeBased: false

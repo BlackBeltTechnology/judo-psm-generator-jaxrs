@@ -1,0 +1,41 @@
+{{> fragment.header.hbs }}
+
+package {{ guicePackageName }};
+
+/**
+ * REST applications and their services, without OSGi.
+ */
+public class {{ guiceRestProviderModuleName self }} extends com.google.inject.AbstractModule {
+
+    protected void configure() {
+        // the set also exists if the model has no actor
+        com.google.inject.multibindings.Multibinder.newSetBinder(binder(), javax.ws.rs.core.Application.class);
+    }
+
+    {{# each (allExposedTransferObjectWithOperation self) as | service |}}
+    @com.google.inject.Provides
+    @com.google.inject.Singleton
+    {{ namedElementApiRestFqName service }} {{ guiceProviderRestMethodName service }}(
+            hu.blackbelt.judo.dispatcher.api.Dispatcher dispatcher) {
+        {{ namedElementImplRestFqName service }} impl = new {{ namedElementImplRestFqName service }}();
+        impl.__bindDispatcher(dispatcher);
+        return impl;
+    }
+    {{/ each}}
+
+    {{# each (allAccessPointActor self) as | actor |}}
+    @com.google.inject.multibindings.ProvidesIntoSet
+    @com.google.inject.Singleton
+    javax.ws.rs.core.Application {{ guiceProviderApplicationMethodName actor }}(
+            hu.blackbelt.jaxrs.CxfContext context,
+            com.google.inject.Injector services) {
+        // not as parameters: a method can only have 255, and an actor may expose more services
+        {{ applicationImplFqName actor }} impl = new {{ applicationImplFqName actor }}();
+        impl.setContext(context);
+        {{# each actor.getAllExposedTransferObjectTypesFromAccessPoint as | to |}}
+        impl.set_{{ variableName to }}(services.getInstance({{ namedElementApiRestFqName to }}.class));
+        {{/ each}}
+        return impl;
+    }
+    {{/ each}}
+}
