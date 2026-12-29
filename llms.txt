@@ -24,6 +24,7 @@ Key facts:
 - [judo-psm-generator-jaxrs-api/pom.xml](judo-psm-generator-jaxrs-api/pom.xml): API layer generation — REST service interfaces, request/response/create-request DTOs, enumerations, query customizers, range objects, error/detail classes
 - [judo-psm-generator-jaxrs-impl/pom.xml](judo-psm-generator-jaxrs-impl/pom.xml): Implementation layer — concrete service implementations, application config, REST utility classes
 - [judo-psm-generator-jaxrs-osgi/pom.xml](judo-psm-generator-jaxrs-osgi/pom.xml): OSGi component wrappers with `@Component` declarations for service registration
+- [judo-psm-generator-jaxrs-guice/pom.xml](judo-psm-generator-jaxrs-guice/pom.xml): Guice module that provides the services and applications without OSGi
 - [judo-psm-generator-jaxrs-test/pom.xml](judo-psm-generator-jaxrs-test/pom.xml): Unit tests for Jackson serialization with `Optional` types, validates DTO serialization contracts
 
 ## Depends on

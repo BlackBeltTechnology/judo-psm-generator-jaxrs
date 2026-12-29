@@ -17,6 +17,7 @@ This project is a multi-module Maven project that generates Jakarta RESTful Web 
 | `judo-psm-generator-jaxrs-api` | API templates and all `@TemplateHelper` classes for interfaces, DTOs, enums |
 | `judo-psm-generator-jaxrs-impl` | Implementation templates and helpers |
 | `judo-psm-generator-jaxrs-osgi` | OSGi component templates and helpers |
+| `judo-psm-generator-jaxrs-guice` | Guice module template and helper |
 | `judo-psm-generator-jaxrs-test` | Unit tests (Jackson serialization with `Optional` types) |
 
 ## Commands

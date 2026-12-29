@@ -64,11 +64,8 @@ versioning from the root POM.
 | `judo-psm-generator-jaxrs-api` | The API layer, and the largest descriptor — ten template bindings covering the REST service interface, the response/request/create-request/range/query-customizer DTOs, enums, the per-actor `Application` config, and the model-wide `Error`/`Detail` types. Hosts eight `@TemplateHelper` classes (`AttributeHelper`, `JavaApiHelper`, `JavaNamespaceHelper`, `ModelHelper`, `ObjectTypeHelper`, `OperationHelper`, `RelationHelper`, `StoredVariableHelper`) that every layer's SpEL expressions resolve against. |
 | `judo-psm-generator-jaxrs-impl` | The implementation layer — three bindings: `*Impl` service classes that delegate to the JUDO `Dispatcher`, the per-actor application-config implementation, and a single model-wide `RestUtils`. Helper: `JavaImplHelper`. |
 | `judo-psm-generator-jaxrs-osgi` | The OSGi layer — two bindings emitting `@Component` wrappers that construct the impl class, bind the `Dispatcher`, and `registerService` the API interface, plus the per-actor OSGi application config. Helper: `JavaOsgiHelper`. |
+| `judo-psm-generator-jaxrs-guice` | One binding per model: `<Model>RestModules`, a Guice module that provides the REST services and the `Set<Application>` without OSGi. Template parameter `guicePrefix`. Helper: `GuiceRestHelper`. JNG-6510. |
 | `judo-psm-generator-jaxrs-test` | Guards the DTO wire contract rather than the templates: Jackson `ObjectMapper` + `Jdk8Module` round-trip tests proving `Optional`-typed fields serialize as the generated code assumes. Carries the PSM fixture models under `src/test/resources/model`. |
-
-A `judo-psm-generator-jaxrs-guice` directory may exist on disk with only a
-`target/` tree — it is stale build output from a removed reactor module, is not
-listed in `<modules>`, and must not be treated as live source.
 
 ## Build commands
 
