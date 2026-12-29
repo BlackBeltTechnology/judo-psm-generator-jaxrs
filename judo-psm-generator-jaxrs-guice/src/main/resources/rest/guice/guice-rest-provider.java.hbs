@@ -7,6 +7,11 @@ package {{ guicePackageName }};
  */
 public class {{ guiceRestProviderModuleName self }} extends com.google.inject.AbstractModule {
 
+    protected void configure() {
+        // the set also exists if the model has no actor
+        com.google.inject.multibindings.Multibinder.newSetBinder(binder(), javax.ws.rs.core.Application.class);
+    }
+
     {{# each (allExposedTransferObjectWithOperation self) as | service |}}
     @com.google.inject.Provides
     @com.google.inject.Singleton
@@ -22,12 +27,13 @@ public class {{ guiceRestProviderModuleName self }} extends com.google.inject.Ab
     @com.google.inject.multibindings.ProvidesIntoSet
     @com.google.inject.Singleton
     javax.ws.rs.core.Application {{ guiceProviderApplicationMethodName actor }}(
-            hu.blackbelt.jaxrs.CxfContext context{{# each actor.getAllExposedTransferObjectTypesFromAccessPoint as | to |}},
-            {{ namedElementApiRestFqName to }} {{ variableName to }}{{/ each}}) {
+            hu.blackbelt.jaxrs.CxfContext context,
+            com.google.inject.Injector services) {
+        // not as parameters: a method can only have 255, and an actor may expose more services
         {{ applicationImplFqName actor }} impl = new {{ applicationImplFqName actor }}();
         impl.setContext(context);
         {{# each actor.getAllExposedTransferObjectTypesFromAccessPoint as | to |}}
-        impl.set_{{ variableName to }}({{ variableName to }});
+        impl.set_{{ variableName to }}(services.getInstance({{ namedElementApiRestFqName to }}.class));
         {{/ each}}
         return impl;
     }
