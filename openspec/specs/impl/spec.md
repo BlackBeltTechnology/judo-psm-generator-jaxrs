@@ -39,6 +39,14 @@ Stateless operations without input are GET endpoints, and calls for different in
 - **WHEN** the operation result contains a `Cache-Control` header
 - **THEN** the response has only that value
 
+### Requirement: Exports SHALL NOT be written to the disk
+Export operations SHALL send the stream of the exporter as `application/octet-stream` with a `Content-Disposition` header. The generated code SHALL NOT create a file, because the export can contain personal data.
+
+#### Scenario: Export of a list
+- **WHEN** an export operation returns its result
+- **THEN** the entity of the response is the stream of the exporter
+- **THEN** the file name is built from `name` and `extension` of the result
+
 ### Requirement: Implementation classes SHALL use Impl suffix naming convention
 `JavaImplHelper.implClassName()` SHALL append `Impl` to the base class name from the API layer.
 
