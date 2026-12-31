@@ -72,10 +72,6 @@ public class {{ implClassName self }} implements {{ namedElementApiRestFqName se
         {{# if operation.operationOutputTypeDefined }}
         {{# if operation.isExportOperation }}
 
-        java.io.File tmpdir = new java.io.File(System.getProperty("java.io.tmpdir"));
-        java.io.File file = new java.io.File(tmpdir, java.util.UUID.randomUUID().toString() + ".xlsx");
-        file.deleteOnExit();
-
         java.util.Map<String, Object> exportResult = (java.util.Map<String, Object>) result.get("output");
         java.io.InputStream exportStream = (java.io.InputStream) exportResult.get("stream");
         String extension = (String) exportResult.get("extension");
@@ -85,13 +81,7 @@ public class {{ implClassName self }} implements {{ namedElementApiRestFqName se
             inline = false;
         }
 
-        try (java.io.InputStream is = exportStream; java.io.OutputStream os = new java.io.FileOutputStream(file)) {
-            is.transferTo(os);
-        } catch (java.io.IOException e) {
-            throw new java.lang.RuntimeException(e);
-        }
-
-        jakarta.ws.rs.core.Response.ResponseBuilder responseBuilder = jakarta.ws.rs.core.Response.ok(file, jakarta.ws.rs.core.MediaType.APPLICATION_OCTET_STREAM)
+        jakarta.ws.rs.core.Response.ResponseBuilder responseBuilder = jakarta.ws.rs.core.Response.ok(exportStream, jakarta.ws.rs.core.MediaType.APPLICATION_OCTET_STREAM)
             .header("Access-Control-Expose-Headers", "Content-Disposition")
             .header("Content-Disposition", (inline ? "inline;" : "attachment;") + "filename=\"" + name + "." + extension + "\"");
         {{ else }}
