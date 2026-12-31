@@ -2,8 +2,8 @@
 
 package {{ namedElementImplPackageName self }};
 
-@javax.ws.rs.ApplicationPath("{{ namedElementRestPath self }}/{{ className self }}")
-public class {{ applicationImplClassName self }} extends javax.ws.rs.core.Application implements {{ applicationFqName self }} {
+@jakarta.ws.rs.ApplicationPath("{{ namedElementRestPath self }}/{{ className self }}")
+public class {{ applicationImplClassName self }} extends jakarta.ws.rs.core.Application implements {{ applicationFqName self }} {
 
     private final java.util.Map<java.lang.String, java.lang.Object> properties = new java.util.TreeMap();
 

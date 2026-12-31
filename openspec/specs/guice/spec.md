@@ -6,11 +6,11 @@ Generates a Guice module that provides the REST services and applications of a m
 ## Requirements
 
 ### Requirement: One Guice module SHALL be generated per model
-A class `<ModelName>RestModules` SHALL be generated in the package of the template parameter `guicePrefix`. It SHALL provide each REST service as a singleton and add one JAX-RS `Application` per access point actor to `Set<Application>`.
+A class `<ModelName>RestModules` SHALL be generated in the package of the template parameter `guicePrefix`. It SHALL provide each REST service as a singleton and add one Jakarta REST `Application` per access point actor to `Set<jakarta.ws.rs.core.Application>`.
 
 #### Scenario: Model with two actors
 - **GIVEN** a model with two access point actors
-- **WHEN** `Set<javax.ws.rs.core.Application>` is injected
+- **WHEN** `Set<jakarta.ws.rs.core.Application>` is injected
 - **THEN** it SHALL contain the application of each actor with its REST services set
 
 #### Scenario: Module not listed

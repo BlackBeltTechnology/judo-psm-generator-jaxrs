@@ -9,7 +9,7 @@ public class {{ guiceRestProviderModuleName self }} extends com.google.inject.Ab
 
     protected void configure() {
         // the set also exists if the model has no actor
-        com.google.inject.multibindings.Multibinder.newSetBinder(binder(), javax.ws.rs.core.Application.class);
+        com.google.inject.multibindings.Multibinder.newSetBinder(binder(), jakarta.ws.rs.core.Application.class);
     }
 
     {{# each (allExposedTransferObjectWithOperation self) as | service |}}
@@ -26,7 +26,7 @@ public class {{ guiceRestProviderModuleName self }} extends com.google.inject.Ab
     {{# each (allAccessPointActor self) as | actor |}}
     @com.google.inject.multibindings.ProvidesIntoSet
     @com.google.inject.Singleton
-    javax.ws.rs.core.Application {{ guiceProviderApplicationMethodName actor }}(
+    jakarta.ws.rs.core.Application {{ guiceProviderApplicationMethodName actor }}(
             hu.blackbelt.jaxrs.CxfContext context,
             com.google.inject.Injector services) {
         // not as parameters: a method can only have 255, and an actor may expose more services
