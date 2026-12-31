@@ -20,7 +20,7 @@ public class {{ implClassName self }} implements {{ namedElementApiRestFqName se
 
     {{> rest/api/rest.service.operation.fragment.hbs }} {
         if (!__dispatcher.isPresent()) {
-            return javax.ws.rs.core.Response.status(javax.ws.rs.core.Response.Status.SERVICE_UNAVAILABLE).build();
+            return jakarta.ws.rs.core.Response.status(jakarta.ws.rs.core.Response.Status.SERVICE_UNAVAILABLE).build();
         }
         java.util.Map<java.lang.String, java.lang.Object> parameters = new java.util.HashMap();
         parameters.put("__exposed", Boolean.TRUE);
@@ -47,7 +47,7 @@ public class {{ implClassName self }} implements {{ namedElementApiRestFqName se
         try {
             requestParameters.putAll({{ modelImplRestPackageName model }}.RestUtils.parseHeaderRequestParams(__requestParameters));
         } catch (IllegalArgumentException e) {
-            return javax.ws.rs.core.Response.status(javax.ws.rs.core.Response.Status.BAD_REQUEST).build();
+            return jakarta.ws.rs.core.Response.status(jakarta.ws.rs.core.Response.Status.BAD_REQUEST).build();
         }
         parameters.put("__requestParameters", requestParameters);
 
@@ -81,14 +81,14 @@ public class {{ implClassName self }} implements {{ namedElementApiRestFqName se
             inline = false;
         }
 
-        javax.ws.rs.core.Response.ResponseBuilder responseBuilder = javax.ws.rs.core.Response.ok(exportStream, javax.ws.rs.core.MediaType.APPLICATION_OCTET_STREAM)
+        jakarta.ws.rs.core.Response.ResponseBuilder responseBuilder = jakarta.ws.rs.core.Response.ok(exportStream, jakarta.ws.rs.core.MediaType.APPLICATION_OCTET_STREAM)
             .header("Access-Control-Expose-Headers", "Content-Disposition")
             .header("Content-Disposition", (inline ? "inline;" : "attachment;") + "filename=\"" + name + "." + extension + "\"");
         {{ else }}
-        javax.ws.rs.core.Response.ResponseBuilder responseBuilder = result != null && result.containsKey("{{ operation.output.name }}") ? javax.ws.rs.core.Response.ok(result.get("{{ operation.output.name }}")) : javax.ws.rs.core.Response.ok();
+        jakarta.ws.rs.core.Response.ResponseBuilder responseBuilder = result != null && result.containsKey("{{ operation.output.name }}") ? jakarta.ws.rs.core.Response.ok(result.get("{{ operation.output.name }}")) : jakarta.ws.rs.core.Response.ok();
         {{/ if }}
         {{ else }}
-        javax.ws.rs.core.Response.ResponseBuilder responseBuilder = javax.ws.rs.core.Response.status(javax.ws.rs.core.Response.Status.NO_CONTENT);
+        jakarta.ws.rs.core.Response.ResponseBuilder responseBuilder = jakarta.ws.rs.core.Response.status(jakarta.ws.rs.core.Response.Status.NO_CONTENT);
         {{/ if }}
         if (result != null && result.containsKey(hu.blackbelt.judo.dispatcher.api.Dispatcher.HEADERS_KEY)) {
             ((java.util.Map<java.lang.String, java.lang.Object>) result.get(hu.blackbelt.judo.dispatcher.api.Dispatcher.HEADERS_KEY)).forEach((k, v) -> responseBuilder.header(k, v));
@@ -96,8 +96,8 @@ public class {{ implClassName self }} implements {{ namedElementApiRestFqName se
         {{# if operation.isStatelessAndHasNoInputParameter }}
         // GET responses of different instances and users share one URL: must not be cached, unless the operation says so
         if (result == null || !(result.get(hu.blackbelt.judo.dispatcher.api.Dispatcher.HEADERS_KEY) instanceof java.util.Map) ||
-            ((java.util.Map<java.lang.String, java.lang.Object>) result.get(hu.blackbelt.judo.dispatcher.api.Dispatcher.HEADERS_KEY)).keySet().stream().noneMatch(javax.ws.rs.core.HttpHeaders.CACHE_CONTROL::equalsIgnoreCase)) {
-            responseBuilder.header(javax.ws.rs.core.HttpHeaders.CACHE_CONTROL, "no-store");
+            ((java.util.Map<java.lang.String, java.lang.Object>) result.get(hu.blackbelt.judo.dispatcher.api.Dispatcher.HEADERS_KEY)).keySet().stream().noneMatch(jakarta.ws.rs.core.HttpHeaders.CACHE_CONTROL::equalsIgnoreCase)) {
+            responseBuilder.header(jakarta.ws.rs.core.HttpHeaders.CACHE_CONTROL, "no-store");
         }
         {{/ if }}
         return responseBuilder.build();

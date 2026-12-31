@@ -28,7 +28,7 @@
     </developers>
 
     <properties>
-        <revision>1.0.0-SNAPSHOT</revision>
+        <revision>2.0.0-SNAPSHOT</revision>
         <maven>3.9.4</maven>
 
         <project-shortname>judo-psm-generator-jaxrs</project-shortname>
@@ -58,7 +58,7 @@
         <judo-generator-commons-version>1.0.0.20261229_164341_1087ea8f_develop</judo-generator-commons-version>
 
         <judo-dispatcher-api-version>1.0.3.20261229_164132_1164d333_develop</judo-dispatcher-api-version>
-        <cxf-jaxrs-application-manager-version>0.7.1.20261229_164124_7a4ac49a_develop</cxf-jaxrs-application-manager-version>
+        <cxf-jaxrs-application-manager-version>1.0.0.20261230_213308_56aaca66_feature_JNG_6548_Karaf45Jakarta</cxf-jaxrs-application-manager-version>
 
         <!-- Code Quality-->
         <sonar-maven-plugin-version>3.9.1.2184</sonar-maven-plugin-version>
