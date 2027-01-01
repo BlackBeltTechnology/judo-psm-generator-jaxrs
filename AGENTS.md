@@ -28,14 +28,14 @@ surface one-to-one:
   the impl-layer `RestUtils`.
 
 **What the generated API surface looks like.** A generated operation method is
-annotated `@javax.ws.rs.GET` when the PSM operation is stateless with no input
+annotated `@jakarta.ws.rs.GET` when the PSM operation is stateless with no input
 parameter, otherwise `@POST` with `@Consumes("application/json")`; it
 `@Produces` `application/json`, or `APPLICATION_OCTET_STREAM` for an export
-operation. Its `@javax.ws.rs.Path` is derived from the PSM behaviour type by
+operation. Its `@jakarta.ws.rs.Path` is derived from the PSM behaviour type by
 `OperationHelper`, and it carries
 `@hu.blackbelt.judo.dispatcher.api.JudoOperation("<asm fq name>")` so the
 runtime dispatcher can route the call back to the model operation. Every method
-returns `javax.ws.rs.core.Response` and accepts the JUDO protocol headers
+returns `jakarta.ws.rs.core.Response` and accepts the JUDO protocol headers
 `X-Judo-CountRecords`, `X-Judo-Mask`, `X-Judo-RequestParameters` — plus
 `X-Judo-MarkSelectedRangeItems` for range operations and `X-Judo-SignedIdentifier`
 for bound operations. Payloads cross the boundary as

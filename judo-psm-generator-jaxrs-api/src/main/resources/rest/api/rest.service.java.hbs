@@ -2,7 +2,7 @@
 
 package {{ namedElementApiRestPackageName self }};
 
-@javax.ws.rs.Path("/")
+@jakarta.ws.rs.Path("/")
 public interface {{ self.className }} {
     {{> rest/api/rest.service.constants.fragment.hbs }};
 

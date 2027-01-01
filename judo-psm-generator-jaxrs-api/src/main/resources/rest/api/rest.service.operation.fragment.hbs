@@ -1,11 +1,11 @@
 {{# if operation.isStatelessAndHasNoInputParameter }}
-@javax.ws.rs.GET
+@jakarta.ws.rs.GET
 {{ else }}
-@javax.ws.rs.POST
-@javax.ws.rs.Consumes("application/json")
+@jakarta.ws.rs.POST
+@jakarta.ws.rs.Consumes("application/json")
 {{/ if }}
-@javax.ws.rs.Produces({{# if operation.isExportOperation }}javax.ws.rs.core.MediaType.APPLICATION_OCTET_STREAM{{ else }}"application/json"{{/ if }})
-@javax.ws.rs.Path("/{{ toJAXRSPath operation model }}")
+@jakarta.ws.rs.Produces({{# if operation.isExportOperation }}jakarta.ws.rs.core.MediaType.APPLICATION_OCTET_STREAM{{ else }}"application/json"{{/ if }})
+@jakarta.ws.rs.Path("/{{ toJAXRSPath operation model }}")
 @hu.blackbelt.judo.dispatcher.api.JudoOperation("{{ operation.operationAsmFqName }}")
 {{# if generateOpenApiAnnotations }}
 @io.swagger.v3.oas.annotations.Operation(operationId = "{{ operation.operationAsmFqName }}",
@@ -58,25 +58,25 @@
 @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "422", description = "Business fault")
 @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "500", description = "Internal server error.")
 {{/ if }}
-public javax.ws.rs.core.Response {{ safeName operation.name }}(
-    @javax.ws.rs.core.Context
-    javax.ws.rs.core.HttpHeaders httpHeaders,
-    @javax.ws.rs.core.Context
-    javax.ws.rs.core.SecurityContext securityContext,
-    @javax.ws.rs.core.Context
-    javax.ws.rs.core.UriInfo uriInfo,
-    @javax.ws.rs.HeaderParam("X-Judo-CountRecords")
+public jakarta.ws.rs.core.Response {{ safeName operation.name }}(
+    @jakarta.ws.rs.core.Context
+    jakarta.ws.rs.core.HttpHeaders httpHeaders,
+    @jakarta.ws.rs.core.Context
+    jakarta.ws.rs.core.SecurityContext securityContext,
+    @jakarta.ws.rs.core.Context
+    jakarta.ws.rs.core.UriInfo uriInfo,
+    @jakarta.ws.rs.HeaderParam("X-Judo-CountRecords")
     java.lang.String __countRecords,
-    @javax.ws.rs.HeaderParam("X-Judo-Mask")
+    @jakarta.ws.rs.HeaderParam("X-Judo-Mask")
     java.lang.String __mask,
-    @javax.ws.rs.HeaderParam("X-Judo-RequestParameters")
+    @jakarta.ws.rs.HeaderParam("X-Judo-RequestParameters")
     java.lang.String __requestParameters
     {{# if operation.isRangeOperation }}
-    , @javax.ws.rs.HeaderParam("X-Judo-MarkSelectedRangeItems")
+    , @jakarta.ws.rs.HeaderParam("X-Judo-MarkSelectedRangeItems")
     java.lang.String __markSelectedRangeItems
     {{/ if }}
     {{# if operation.isBoundOperation }}
-    , @javax.ws.rs.HeaderParam("X-Judo-SignedIdentifier")
+    , @jakarta.ws.rs.HeaderParam("X-Judo-SignedIdentifier")
     java.lang.String __signedIdentifier
     {{/ if }}
     {{# if operation.input }}

@@ -110,7 +110,7 @@ Add the generator as a Maven plugin in your project:
 </plugin>
 ```
 
-For an application without OSGi, add the generator of the Guice module and the package of the generated class. The class `<Model>RestModules` provides the REST services and `Set<javax.ws.rs.core.Application>`; the application needs `com.google.inject:guice`.
+For an application without OSGi, add the generator of the Guice module and the package of the generated class. The class `<Model>RestModules` provides the REST services and `Set<jakarta.ws.rs.core.Application>`; the application needs `com.google.inject:guice`.
 
 ```xml
 <uri>mvn:hu.blackbelt.judo.generator:judo-psm-generator-jaxrs-guice:${judo-psm-generator-jaxrs-version}</uri>
@@ -119,6 +119,8 @@ For an application without OSGi, add the generator of the Guice module and the p
 ```
 
 Generated files are written to `target/generated-sources`.
+
+Since version 2.0.0 the generated code uses `jakarta.ws.rs` 4.0 and needs CXF 4. Version 1.x generates `javax.ws.rs` code.
 
 ## Template Parameters
 
